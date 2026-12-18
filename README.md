@@ -10,6 +10,17 @@ Each topic is written to be understood out loud: simple explanation, analogy, ex
 
 _Add your deployment URL here after you deploy._
 
+Set the public URL so link previews (Open Graph, X, LinkedIn) resolve images correctly:
+
+```env
+# .env.local or your host's env settings
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
+
+On Vercel, `VERCEL_URL` is used automatically if `NEXT_PUBLIC_SITE_URL` is not set. Localhost works for dev; production should use your real domain.
+
+Social preview image: `public/og.png` (served as `/og.png`).
+
 ---
 
 ## Features

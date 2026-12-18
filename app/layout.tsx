@@ -3,6 +3,7 @@ import { Archivo_Black, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ProgressProvider } from "@/components/progress-provider";
+import { getSiteUrl, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo_Black({
@@ -23,9 +24,65 @@ const ibm = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ApexReact — One-day React & JavaScript interview revision",
-  description:
-    "ApexReact is a one-stop revision app for JavaScript and React interviews, from basics to advanced concepts.",
+  metadataBase: getSiteUrl(),
+  title: {
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.shortTitle}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [
+    "React interview",
+    "JavaScript interview",
+    "React revision",
+    "JavaScript revision",
+    "frontend interview prep",
+    "React hooks",
+    "closures",
+    "event loop",
+    "Next.js",
+    "technical interview",
+    "ApexReact",
+  ],
+  authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
+  creator: siteConfig.author.name,
+  publisher: siteConfig.author.name,
+  category: "education",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [
+      {
+        url: siteConfig.ogImagePath,
+        alt: siteConfig.ogImageAlt,
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    creator: siteConfig.twitterHandle,
+    images: [siteConfig.ogImagePath],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
