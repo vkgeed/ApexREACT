@@ -27,7 +27,7 @@ Social preview image: `public/og.png` (served as `/og.png`).
 
 | Feature | Description |
 | --- | --- |
-| **Library** | 9 sections, **57 topics** from basics to senior follow-ups |
+| **Library** | 10 sections, **65 topics** from basics to senior follow-ups |
 | **Day plan** | Timed blocks (~08:00–19:00) that order topics for one full revision day |
 | **Topic pages** | Explanation, analogy, example, copyable code, pitfalls, interview tips, key terms |
 | **Search** | Find concepts and key terms across the whole library |
@@ -44,10 +44,11 @@ Social preview image: `public/og.png` (served as `/og.png`).
 3. **Objects, Arrays & Prototypes** — array methods, prototypes, classes, immutability, `Map`/`Set`  
 4. **Async JavaScript & the Event Loop** — promises, `async`/`await`, event loop, `fetch`, debounce/throttle  
 5. **Advanced JavaScript** — execution context, events, modules, generators, memory  
-6. **React Core** — JSX, props, state, lists, forms, lifting state, reconciliation & Fiber  
-7. **React Hooks** — rules of hooks, `useState` through concurrent hooks, custom hooks  
-8. **React Patterns & Performance** — memo, Suspense, error boundaries, portals, state management  
-9. **React 19, Next.js & Interviews** — RSC, hydration, App Router, testing, how to structure answers  
+6. **TypeScript** — types, narrowing, generics, utility types, React + TS, `tsconfig` / strict mode  
+7. **React Core** — JSX, props, state, lists, forms, lifting state, reconciliation & Fiber  
+8. **React Hooks** — rules of hooks, `useState` through concurrent hooks, custom hooks  
+9. **React Patterns & Performance** — memo, Suspense, error boundaries, portals, state management  
+10. **React 19, Next.js & Interviews** — RSC, hydration, App Router, testing, how to structure answers  
 
 ---
 

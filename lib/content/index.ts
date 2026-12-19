@@ -7,6 +7,7 @@ import { reactAdvanced } from "@/lib/content/react-advanced";
 import { reactCore } from "@/lib/content/react-core";
 import { reactEcosystem } from "@/lib/content/react-ecosystem";
 import { reactHooks } from "@/lib/content/react-hooks";
+import { typescriptSection } from "@/lib/content/typescript";
 import type { FlatTopic, Section, Topic } from "@/lib/types";
 
 export const sections: Section[] = [
@@ -15,6 +16,7 @@ export const sections: Section[] = [
   objectsArrays,
   asyncJs,
   advancedJs,
+  typescriptSection,
   reactCore,
   reactHooks,
   reactAdvanced,

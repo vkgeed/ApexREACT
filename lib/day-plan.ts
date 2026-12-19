@@ -22,10 +22,10 @@ export const dayPlan: DayBlock[] = [
     color: "#4de2ff",
   },
   {
-    time: "13:00 – 14:30",
-    title: "Advanced JavaScript",
-    focus: "Execution context, events, modules, generators, and memory.",
-    sectionSlugs: ["advanced-js"],
+    time: "13:00 – 14:45",
+    title: "Advanced JavaScript & TypeScript",
+    focus: "Execution context, modules, memory, then types, generics, and React + TS patterns.",
+    sectionSlugs: ["advanced-js", "typescript"],
     color: "#c9a0ff",
   },
   {

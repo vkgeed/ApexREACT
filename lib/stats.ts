@@ -1,1 +1,1 @@
-export const totalTopics = 57;
+export const totalTopics = 65;

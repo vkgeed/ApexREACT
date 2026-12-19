@@ -14,9 +14,9 @@ export const siteConfig = {
   title: "ApexReact — One-day React & JavaScript interview revision",
   shortTitle: "ApexReact",
   description:
-    "One-stop JavaScript and React interview revision: 57 topics, day plan, analogies, code, pitfalls, and key terms—from basics to advanced.",
+    "One-stop JavaScript, TypeScript, and React interview revision: 65 topics, day plan, analogies, code, pitfalls, and key terms—from basics to advanced.",
   ogImageAlt:
-    "ApexReact — Revise React and JavaScript like a final boss. One-day technical interview revision with 57 topics.",
+    "ApexReact — Revise React and JavaScript like a final boss. One-day technical interview revision with 65 topics.",
   ogImagePath: "/og.png",
   author: {
     name: "Vishal",
