@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const reactCore: Section = {
+export const reactCore: SectionDefinition = {
   slug: "react-core",
   title: "React Core",
   kicker: "UI as a function of state",

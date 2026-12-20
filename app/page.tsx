@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { ProgressReset } from "@/components/progress-reset";
 import { dayPlan } from "@/lib/day-plan";
-import { getAllTopics, sections, totalMinutes, totalTopics } from "@/lib/content";
+import {
+  domains,
+  getAllTopics,
+  getSectionsForDomain,
+  totalMinutes,
+  totalTopics,
+} from "@/lib/content";
 
 const keywords = [
   "Closures",
@@ -16,6 +22,10 @@ const keywords = [
   "Memo",
   "Prototypes",
   "Debounce",
+  "tRPC",
+  "Zod",
+  "Context",
+  "React Query",
 ];
 
 export default function HomePage() {
@@ -57,7 +67,7 @@ export default function HomePage() {
           <p className="font-display text-3xl">Today&apos;s board</p>
           <dl className="mt-5 grid grid-cols-2 gap-3">
             <Stat label="Topics" value={String(totalTopics)} />
-            <Stat label="Sections" value={String(sections.length)} />
+            <Stat label="Domains" value={String(domains.length)} />
             <Stat label="Read time" value={`${Math.round(totalMinutes / 60)}h`} />
             <Stat label="Mode" value="Interview" />
           </dl>
@@ -83,25 +93,40 @@ export default function HomePage() {
             See all sections
           </Link>
         </div>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {sections.map((section, index) => (
-            <Link
-              key={section.slug}
-              href={`/learn/${section.slug}`}
-              className="pressable brutal p-5"
-              style={{ background: section.color, color: section.accent }}
-            >
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em]">
-                0{index + 1} · {section.kicker}
-              </p>
-              <h3 className="mt-2 font-display text-3xl leading-none">
-                {section.title}
-              </h3>
-              <p className="mt-3 text-sm leading-6">{section.blurb}</p>
-              <p className="mt-4 text-sm font-extrabold uppercase">
-                {section.topics.length} topics →
-              </p>
-            </Link>
+        <div className="grid gap-10">
+          {domains.map((domain) => (
+            <div key={domain.slug}>
+              <div
+                className="brutal mb-4 inline-block px-4 py-2"
+                style={{ background: domain.color, color: domain.accent }}
+              >
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em]">
+                  {domain.kicker}
+                </p>
+                <h3 className="font-display text-2xl">{domain.title}</h3>
+              </div>
+              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                {getSectionsForDomain(domain.slug).map((section, index) => (
+                  <Link
+                    key={section.slug}
+                    href={`/learn/${section.slug}`}
+                    className="pressable brutal p-5"
+                    style={{ background: section.color, color: section.accent }}
+                  >
+                    <p className="text-xs font-extrabold uppercase tracking-[0.16em]">
+                      {String(index + 1).padStart(2, "0")} · {section.kicker}
+                    </p>
+                    <h3 className="mt-2 font-display text-3xl leading-none">
+                      {section.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-6">{section.blurb}</p>
+                    <p className="mt-4 text-sm font-extrabold uppercase">
+                      {section.topics.length} topics →
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>

@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const advancedJs: Section = {
+export const advancedJs: SectionDefinition = {
   slug: "advanced-js",
   title: "Advanced JavaScript",
   kicker: "Under the hood",

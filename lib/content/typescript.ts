@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const typescriptSection: Section = {
+export const typescriptSection: SectionDefinition = {
   slug: "typescript",
   title: "TypeScript",
   kicker: "Types on top of JavaScript",

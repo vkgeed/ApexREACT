@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const asyncJs: Section = {
+export const asyncJs: SectionDefinition = {
   slug: "async-js",
   title: "Async JavaScript & the Event Loop",
   kicker: "Timing and order",

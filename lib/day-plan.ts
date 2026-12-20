@@ -42,4 +42,12 @@ export const dayPlan: DayBlock[] = [
     sectionSlugs: ["react-advanced", "react-ecosystem"],
     color: "#ff5d8f",
   },
+  {
+    time: "Optional · +90 min",
+    title: "Backend & tRPC",
+    focus:
+      "Full-stack follow-ups: end-to-end types, Zod at the boundary, context/auth, and when tRPC beats REST or GraphQL.",
+    sectionSlugs: ["trpc"],
+    color: "#6bcb77",
+  },
 ];

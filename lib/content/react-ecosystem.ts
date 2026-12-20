@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const reactEcosystem: Section = {
+export const reactEcosystem: SectionDefinition = {
   slug: "react-ecosystem",
   title: "React 19, Next.js & Interviews",
   kicker: "The modern stack",

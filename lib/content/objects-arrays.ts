@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const objectsArrays: Section = {
+export const objectsArrays: SectionDefinition = {
   slug: "objects-arrays",
   title: "Objects, Arrays & Prototypes",
   kicker: "Data modeling",

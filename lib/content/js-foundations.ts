@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const jsFoundations: Section = {
+export const jsFoundations: SectionDefinition = {
   slug: "js-foundations",
   title: "JavaScript Foundations",
   kicker: "Start here",

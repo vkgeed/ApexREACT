@@ -8,20 +8,38 @@ import { reactCore } from "@/lib/content/react-core";
 import { reactEcosystem } from "@/lib/content/react-ecosystem";
 import { reactHooks } from "@/lib/content/react-hooks";
 import { typescriptSection } from "@/lib/content/typescript";
-import type { FlatTopic, Section, Topic } from "@/lib/types";
+import { trpcSection } from "@/lib/content/trpc";
+import {
+  domains,
+  getDomain,
+  javascriptReactDomainSlug,
+  backendDomainSlug,
+} from "@/lib/content/domains";
+import type { FlatTopic, Section, SectionDefinition, Topic } from "@/lib/types";
+
+function withDomain(domainSlug: string, section: SectionDefinition): Section {
+  return { ...section, domainSlug };
+}
+
+export { domains, getDomain } from "@/lib/content/domains";
 
 export const sections: Section[] = [
-  jsFoundations,
-  functionsScope,
-  objectsArrays,
-  asyncJs,
-  advancedJs,
-  typescriptSection,
-  reactCore,
-  reactHooks,
-  reactAdvanced,
-  reactEcosystem,
+  withDomain(javascriptReactDomainSlug, jsFoundations),
+  withDomain(javascriptReactDomainSlug, functionsScope),
+  withDomain(javascriptReactDomainSlug, objectsArrays),
+  withDomain(javascriptReactDomainSlug, asyncJs),
+  withDomain(javascriptReactDomainSlug, advancedJs),
+  withDomain(javascriptReactDomainSlug, typescriptSection),
+  withDomain(javascriptReactDomainSlug, reactCore),
+  withDomain(javascriptReactDomainSlug, reactHooks),
+  withDomain(javascriptReactDomainSlug, reactAdvanced),
+  withDomain(javascriptReactDomainSlug, reactEcosystem),
+  withDomain(backendDomainSlug, trpcSection),
 ];
+
+export function getSectionsForDomain(domainSlug: string): Section[] {
+  return sections.filter((section) => section.domainSlug === domainSlug);
+}
 
 export function getSection(slug: string): Section | undefined {
   return sections.find((section) => section.slug === slug);
@@ -38,14 +56,17 @@ export function getTopic(
 }
 
 export function getAllTopics(): FlatTopic[] {
-  return sections.flatMap((section) =>
-    section.topics.map((topic) => ({
+  return sections.flatMap((section) => {
+    const domain = getDomain(section.domainSlug);
+    return section.topics.map((topic) => ({
       ...topic,
       sectionSlug: section.slug,
       sectionTitle: section.title,
       sectionColor: section.color,
-    })),
-  );
+      domainSlug: section.domainSlug,
+      domainTitle: domain?.title ?? section.domainSlug,
+    }));
+  });
 }
 
 export function getAdjacentTopics(sectionSlug: string, topicSlug: string) {
@@ -69,6 +90,7 @@ export function searchTopics(query: string): FlatTopic[] {
       topic.title,
       topic.summary,
       topic.sectionTitle,
+      topic.domainTitle,
       ...topic.explanation,
       ...topic.keyTerms.map((term) => `${term.term} ${term.meaning}`),
     ]
@@ -104,6 +126,7 @@ export function getSearchIndex(): SearchDoc[] {
       topic.title,
       topic.summary,
       topic.sectionTitle,
+      topic.domainTitle,
       ...topic.explanation,
       ...topic.keyTerms.map((term) => `${term.term} ${term.meaning}`),
     ]

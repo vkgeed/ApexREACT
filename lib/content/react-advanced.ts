@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const reactAdvanced: Section = {
+export const reactAdvanced: SectionDefinition = {
   slug: "react-advanced",
   title: "React Patterns & Performance",
   kicker: "Senior follow-ups",

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getSection, sections } from "@/lib/content";
+import { getDomain, getSection, sections } from "@/lib/content";
 
 export function generateStaticParams() {
   return sections.map((section) => ({ section: section.slug }));
@@ -33,6 +33,7 @@ async function SectionView({
   const { section: sectionSlug } = await params;
   const section = getSection(sectionSlug);
   if (!section) notFound();
+  const domain = getDomain(section.domainSlug);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
@@ -43,7 +44,12 @@ async function SectionView({
         className="brutal mt-5 p-6"
         style={{ background: section.color, color: section.accent }}
       >
-        <p className="text-xs font-extrabold uppercase tracking-[0.16em]">
+        {domain ? (
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em]">
+            {domain.title}
+          </p>
+        ) : null}
+        <p className="mt-1 text-xs font-extrabold uppercase tracking-[0.16em]">
           {section.kicker}
         </p>
         <h1 className="mt-2 font-display text-5xl">{section.title}</h1>

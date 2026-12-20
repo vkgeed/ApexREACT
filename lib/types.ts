@@ -23,7 +23,16 @@ export type Topic = {
   keyTerms: KeyTerm[];
 };
 
-export type Section = {
+export type Domain = {
+  slug: string;
+  title: string;
+  kicker: string;
+  blurb: string;
+  color: string;
+  accent: string;
+};
+
+export type SectionDefinition = {
   slug: string;
   title: string;
   kicker: string;
@@ -33,8 +42,14 @@ export type Section = {
   topics: Topic[];
 };
 
+export type Section = SectionDefinition & {
+  domainSlug: string;
+};
+
 export type FlatTopic = Topic & {
   sectionSlug: string;
   sectionTitle: string;
   sectionColor: string;
+  domainSlug: string;
+  domainTitle: string;
 };

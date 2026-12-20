@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const reactHooks: Section = {
+export const reactHooks: SectionDefinition = {
   slug: "react-hooks",
   title: "React Hooks",
   kicker: "State and effects in functions",

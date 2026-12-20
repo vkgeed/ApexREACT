@@ -1,6 +1,6 @@
-import type { Section } from "@/lib/types";
+import type { SectionDefinition } from "@/lib/types";
 
-export const functionsScope: Section = {
+export const functionsScope: SectionDefinition = {
   slug: "functions-scope",
   title: "Functions, Scope & Closures",
   kicker: "The heart of JS interviews",
