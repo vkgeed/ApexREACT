@@ -39,15 +39,15 @@ export const dayPlan: DayBlock[] = [
     time: "17:15 – 19:00",
     title: "Patterns and the modern stack",
     focus: "Performance, Next.js, hydration, testing, and a 60-second answer drill.",
-    sectionSlugs: ["react-advanced", "react-ecosystem"],
+    sectionSlugs: ["react-advanced", "react-ecosystem", "trpc"],
     color: "#ff5d8f",
   },
   {
     time: "Optional · +90 min",
-    title: "Backend & tRPC",
+    title: "Backend & data",
     focus:
-      "Full-stack follow-ups: end-to-end types, Zod at the boundary, context/auth, and when tRPC beats REST or GraphQL.",
-    sectionSlugs: ["trpc"],
+      "HTTP, auth, SQL, and database theory—save this block if the role is full-stack or platform-heavy.",
+    sectionSlugs: ["backend-database-sql"],
     color: "#6bcb77",
   },
 ];

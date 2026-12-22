@@ -16,8 +16,8 @@ export default function LearnPage() {
       </h1>
       <p className="mt-4 max-w-3xl text-lg leading-8">
         JavaScript and React stay the default path. Backend, Database &amp;
-        Infrastructure is where full-stack follow-ups live—typed APIs, auth, and
-        deployment tradeoffs you can say in one breath.
+        Infrastructure covers backend and data revision—APIs, SQL, and system
+        design hooks you can say in one breath.
       </p>
 
       <a

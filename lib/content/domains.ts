@@ -9,7 +9,7 @@ export const domains: Domain[] = [
     title: "JavaScript & React",
     kicker: "Frontend interviews",
     blurb:
-      "Language fundamentals through the modern React stack—the core of most product-engineering screens.",
+      "Language fundamentals through the modern React stack—including tRPC for end-to-end types—the core of most product-engineering screens.",
     color: "#ffe14a",
     accent: "#111111",
   },
@@ -18,7 +18,7 @@ export const domains: Domain[] = [
     title: "Backend, Database & Infrastructure",
     kicker: "Beyond the UI",
     blurb:
-      "Typed APIs, data layers, and deployment talking points for full-stack and platform-style interviews.",
+      "HTTP, databases, SQL, and scalability talking points for full-stack and platform-style interviews.",
     color: "#6bcb77",
     accent: "#111111",
   },

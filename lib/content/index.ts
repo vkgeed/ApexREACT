@@ -8,6 +8,7 @@ import { reactCore } from "@/lib/content/react-core";
 import { reactEcosystem } from "@/lib/content/react-ecosystem";
 import { reactHooks } from "@/lib/content/react-hooks";
 import { typescriptSection } from "@/lib/content/typescript";
+import { backendDatabaseSqlSection } from "@/lib/content/backend-database-sql";
 import { trpcSection } from "@/lib/content/trpc";
 import {
   domains,
@@ -34,7 +35,8 @@ export const sections: Section[] = [
   withDomain(javascriptReactDomainSlug, reactHooks),
   withDomain(javascriptReactDomainSlug, reactAdvanced),
   withDomain(javascriptReactDomainSlug, reactEcosystem),
-  withDomain(backendDomainSlug, trpcSection),
+  withDomain(javascriptReactDomainSlug, trpcSection),
+  withDomain(backendDomainSlug, backendDatabaseSqlSection),
 ];
 
 export function getSectionsForDomain(domainSlug: string): Section[] {
