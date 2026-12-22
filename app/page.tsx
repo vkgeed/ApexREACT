@@ -33,29 +33,29 @@ export default function HomePage() {
 
   return (
     <div>
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-10 lg:grid-cols-[1.3fr_0.7fr]">
+      <section className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:gap-8 sm:py-10 lg:grid-cols-[1.3fr_0.7fr]">
         <div>
           <p className="sticker bg-cyan">One-day technical revision</p>
-          <h1 className="mt-5 font-display text-6xl leading-[0.9] tracking-tight md:text-8xl">
+          <h1 className="mt-5 font-display text-4xl leading-[0.95] tracking-tight sm:text-6xl md:text-8xl">
             Revise React
             <span className="mt-2 block text-pink">and JavaScript</span>
             like a final boss.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8">
+          <p className="mt-5 max-w-2xl text-base leading-7 sm:mt-6 sm:text-lg sm:leading-8">
             ApexReact is a one-stop interview library. Every concept is explained
             in plain language, with an analogy, a worked example, code, pitfalls,
             and the key terms you should be able to say out loud.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
             <Link
               href="/day"
-              className="pressable border-[3px] border-ink bg-lime px-5 py-3 font-extrabold uppercase shadow-[6px_6px_0_#111]"
+              className="touch-target pressable border-[3px] border-ink bg-lime px-5 py-3 text-center font-extrabold uppercase shadow-[6px_6px_0_#111]"
             >
               Start the day plan
             </Link>
             <Link
               href={`/learn/${first.sectionSlug}/${first.slug}`}
-              className="pressable border-[3px] border-ink bg-white px-5 py-3 font-extrabold uppercase shadow-[6px_6px_0_#111]"
+              className="touch-target pressable border-[3px] border-ink bg-white px-5 py-3 text-center font-extrabold uppercase shadow-[6px_6px_0_#111]"
             >
               Open first topic
             </Link>
@@ -63,8 +63,8 @@ export default function HomePage() {
           </div>
         </div>
 
-        <aside className="brutal rotate-1 bg-orange p-6">
-          <p className="font-display text-3xl">Today&apos;s board</p>
+        <aside className="brutal bg-orange p-4 sm:rotate-1 sm:p-6">
+          <p className="font-display text-2xl sm:text-3xl">Today&apos;s board</p>
           <dl className="mt-5 grid grid-cols-2 gap-3">
             <Stat label="Topics" value={String(totalTopics)} />
             <Stat label="Domains" value={String(domains.length)} />
@@ -87,8 +87,8 @@ export default function HomePage() {
       </div>
 
       <section className="mx-auto max-w-7xl px-4 py-12">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <h2 className="font-display text-4xl">The library</h2>
+        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+          <h2 className="font-display text-3xl sm:text-4xl">The library</h2>
           <Link href="/learn" className="font-extrabold uppercase underline">
             See all sections
           </Link>
@@ -116,7 +116,7 @@ export default function HomePage() {
                     <p className="text-xs font-extrabold uppercase tracking-[0.16em]">
                       {String(index + 1).padStart(2, "0")} · {section.kicker}
                     </p>
-                    <h3 className="mt-2 font-display text-3xl leading-none">
+                    <h3 className="mt-2 font-display text-2xl leading-tight sm:text-3xl sm:leading-none">
                       {section.title}
                     </h3>
                     <p className="mt-3 text-sm leading-6">{section.blurb}</p>
@@ -132,7 +132,7 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-8">
-        <h2 className="font-display text-4xl">A day that actually fits</h2>
+        <h2 className="font-display text-3xl sm:text-4xl">A day that actually fits</h2>
         <div className="mt-6 grid gap-4">
           {dayPlan.map((block) => (
             <div
@@ -140,7 +140,7 @@ export default function HomePage() {
               className="brutal grid gap-3 p-4 md:grid-cols-[180px_1fr]"
               style={{ background: block.color }}
             >
-              <p className="font-display text-2xl">{block.time}</p>
+              <p className="font-display text-xl sm:text-2xl">{block.time}</p>
               <div>
                 <h3 className="text-xl font-extrabold">{block.title}</h3>
                 <p className="mt-1 leading-7">{block.focus}</p>

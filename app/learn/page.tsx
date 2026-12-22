@@ -9,12 +9,12 @@ export default function LearnPage() {
   let sectionIndex = 0;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
       <p className="sticker bg-pink">Full library</p>
-      <h1 className="mt-4 font-display text-5xl md:text-6xl">
+      <h1 className="mt-4 font-display text-3xl sm:text-5xl md:text-6xl">
         Every domain, in interview order
       </h1>
-      <p className="mt-4 max-w-3xl text-lg leading-8">
+      <p className="mt-4 max-w-3xl text-base leading-7 sm:text-lg sm:leading-8">
         JavaScript and React stay the default path. Backend, Database &amp;
         Infrastructure covers backend and data revision—APIs, SQL, and system
         design hooks you can say in one breath.
@@ -41,7 +41,7 @@ export default function LearnPage() {
                 <p className="text-xs font-extrabold uppercase tracking-[0.16em]">
                   Domain · {domain.kicker}
                 </p>
-                <h2 className="mt-2 font-display text-4xl md:text-5xl">
+                <h2 className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl">
                   {domain.title}
                 </h2>
                 <p className="mt-2 max-w-3xl leading-7">{domain.blurb}</p>
@@ -68,8 +68,8 @@ export default function LearnPage() {
                         <p className="text-xs font-extrabold uppercase tracking-[0.16em]">
                           Section {index}
                         </p>
-                        <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-                          <h3 className="font-display text-4xl">{section.title}</h3>
+                        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+                          <h3 className="font-display text-2xl sm:text-4xl">{section.title}</h3>
                           <Link
                             href={`/learn/${section.slug}`}
                             className="pressable border-[3px] border-ink bg-white px-3 py-1 text-sm font-extrabold uppercase text-ink shadow-[3px_3px_0_#111]"
@@ -87,9 +87,9 @@ export default function LearnPage() {
                           >
                             <Link
                               href={`/learn/${section.slug}/${topic.slug}`}
-                              className="flex items-start justify-between gap-3 p-4 hover:bg-yellow"
+                              className="flex flex-col gap-2 p-4 hover:bg-yellow sm:flex-row sm:items-start sm:justify-between sm:gap-3"
                             >
-                              <span>
+                              <span className="min-w-0">
                                 <span className="block font-extrabold">
                                   {topic.title}
                                 </span>
@@ -97,7 +97,7 @@ export default function LearnPage() {
                                   {topic.summary}
                                 </span>
                               </span>
-                              <span className="sticker bg-white">{topic.level}</span>
+                              <span className="sticker w-fit shrink-0 bg-white">{topic.level}</span>
                             </Link>
                           </li>
                         ))}

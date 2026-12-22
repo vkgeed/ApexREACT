@@ -17,7 +17,7 @@ export function MarkRevised({
     <button
       type="button"
       onClick={() => toggleRevised(id)}
-      className={`pressable border-[3px] border-ink px-4 py-2 font-extrabold uppercase shadow-[4px_4px_0_#111] ${
+      className={`touch-target pressable w-full border-[3px] border-ink px-4 py-2.5 font-extrabold uppercase shadow-[4px_4px_0_#111] sm:w-auto ${
         done ? "bg-lime" : "bg-white"
       }`}
     >

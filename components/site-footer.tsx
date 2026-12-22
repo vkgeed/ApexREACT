@@ -4,7 +4,7 @@ import { FooterSocial } from "@/components/footer-social";
 export function SiteFooter() {
   return (
     <footer className="mt-16 border-t-[3px] border-ink bg-ink text-paper">
-      <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="font-display text-2xl text-yellow">ApexReact</p>

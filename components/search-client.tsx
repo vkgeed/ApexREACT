@@ -18,7 +18,7 @@ export function SearchClient({ index }: { index: SearchDoc[] }) {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Search closures, useEffect, hydration..."
-        className="w-full border-[3px] border-ink bg-white px-4 py-3 text-lg shadow-[6px_6px_0_#111] outline-none"
+        className="touch-target w-full border-[3px] border-ink bg-white px-4 py-3 text-base shadow-[4px_4px_0_#111] outline-none sm:text-lg sm:shadow-[6px_6px_0_#111]"
       />
 
       <p className="mt-4 text-sm font-extrabold uppercase">
